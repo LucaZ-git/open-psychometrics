@@ -3,7 +3,7 @@
 A lightweight, zero-dependency JavaScript/ESM reference library for deterministic psychometric scoring—supporting Likert reverse-coded items, weighted multi-dimension normalization (`0–100`), 2-axis quadrant classification (such as ECR-R attachment styles), and centroid-based archetype matching.
 
 > **Live Multilingual Web App (Free, No Sign-Up Required to View Results):**  
-> Try all 13 interactive psychological & self-discovery assessments in English, Japanese, German, Spanish, and Traditional Chinese at **[SelfFacet (selffacet.com)](https://selffacet.com)**.
+> Try all 13 interactive psychological & self-discovery assessments plus in-depth Insights guides across **19 languages** (EN, JA, DE, ES, zh-TW, KO, FR, pt-BR, IT, ID, VI, PL, NL, SV, TR, TH, MS, zh-CN, AR) at **[SelfFacet (selffacet.com)](https://selffacet.com)**.
 
 ---
 
@@ -75,6 +75,8 @@ Each framework below is available as a free, no-registration interactive test wi
 ---
 
 ## Disclaimer
+
+Browse additional research-backed guides and self-reflection explainers in the **[SelfFacet Insights Hub](https://selffacet.com/en/insights)**.
 
 This library and the companion assessments at [selffacet.com](https://selffacet.com) are designed for **self-reflection and educational exploration only**. They are not medical, psychiatric, or clinical diagnostic instruments.
 
