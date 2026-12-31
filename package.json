@@ -1,0 +1,22 @@
+{
+  "name": "open-psychometrics-scoring",
+  "version": "1.0.0",
+  "description": "Zero-dependency deterministic scoring engine for Likert-scale psychometric assessments (reverse scoring, multi-axis normalization, quadrant classification, and archetype matching).",
+  "type": "module",
+  "main": "./src/index.mjs",
+  "scripts": {
+    "test": "node --test test/*.test.mjs"
+  },
+  "keywords": [
+    "psychometrics",
+    "personality-test",
+    "attachment-style",
+    "big-five",
+    "riasec",
+    "likert-scale",
+    "scoring-engine",
+    "self-discovery"
+  ],
+  "homepage": "https://selffacet.com",
+  "license": "MIT"
+}
