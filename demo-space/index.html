@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Open Psychometrics — Deterministic 2D Attachment & Scoring Demo | SelfFacet</title>
+  <style>
+    :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --accent:#247a55; --accent-soft:#edf7f2; --border:#e2e8f0; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; background:var(--bg); color:var(--ink); line-height:1.55; }
+    .wrap { max-width:860px; margin:0 auto; padding:28px 18px 56px; }
+    .badge { display:inline-block; background:var(--accent-soft); color:var(--accent); font-weight:700; font-size:12px; padding:4px 12px; border-radius:999px; }
+    h1 { font-size:28px; margin:10px 0 8px; letter-spacing:-0.02em; }
+    .sub { color:var(--muted); margin:0 0 22px; font-size:15px; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:18px; padding:22px; margin-bottom:18px; box-shadow:0 1px 3px rgba(15,23,42,.04); }
+    .q { padding:14px 0; border-bottom:1px solid #f1f5f9; }
+    .q:last-child { border-bottom:none; }
+    .q-text { font-weight:600; font-size:14px; margin-bottom:10px; }
+    .scale { display:flex; gap:8px; flex-wrap:wrap; }
+    .scale button { flex:1; min-width:54px; padding:8px 6px; border:1px solid var(--border); background:#fff; border-radius:10px; cursor:pointer; font-size:12px; font-weight:600; color:var(--muted); transition:.15s; }
+    .scale button.active { background:var(--accent); color:#fff; border-color:var(--accent); }
+    .cta { display:inline-flex; align-items:center; justify-content:center; background:var(--accent); color:#fff; text-decoration:none; font-weight:700; padding:12px 22px; border-radius:999px; border:none; cursor:pointer; font-size:14px; }
+    .cta.secondary { background:#0f172a; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:center; }
+    @media (max-width:680px){ .grid { grid-template-columns:1fr; } }
+    .stat { display:flex; justify-content:space-between; font-size:13px; margin:8px 0 4px; font-weight:600; }
+    .bar { height:10px; background:#e2e8f0; border-radius:999px; overflow:hidden; }
+    .bar > div { height:100%; background:var(--accent); transition:width .3s; }
+    .links { display:grid; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); gap:10px; margin-top:12px; }
+    .links a { display:block; padding:12px 14px; border:1px solid var(--border); border-radius:12px; text-decoration:none; color:var(--ink); font-size:13px; font-weight:600; background:#fff; }
+    .links a:hover { border-color:var(--accent); color:var(--accent); }
+    .note { font-size:12px; color:#64748b; margin-top:14px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <span class="badge">MIT Open Source · Zero Email Wall · 100% Deterministic Scoring</span>
+    <h1>Open Psychometrics — 2D Attachment (ECR-R) Interactive Sandbox</h1>
+    <p class="sub">
+      Test our open-source deterministic Likert scoring &amp; 2-axis quadrant engine live below (8-item mini demo).
+      For the full 36-item ECR-R assessment, 12 additional science-inspired tests, and 31 languages, visit
+      <a href="https://selffacet.com/en" target="_blank" rel="noopener" style="color:#247a55;font-weight:700;">SelfFacet.com</a>.
+    </p>
+
+    <div class="card" id="quiz-card">
+      <div id="questions"></div>
+      <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+        <button class="cta" id="score-btn" type="button">Compute Deterministic 2D Coordinates</button>
+        <span id="err" style="color:#dc2626;font-size:13px;font-weight:600;"></span>
+      </div>
+    </div>
+
+    <div class="card" id="result-card" style="display:none;">
+      <div class="grid">
+        <div>
+          <span class="badge" id="quad-badge">Quadrant</span>
+          <h2 id="arch-title" style="margin:8px 0 6px;font-size:22px;"></h2>
+          <p id="arch-desc" style="font-size:14px;color:var(--muted);margin:0 0 14px;"></p>
+          <div class="stat"><span>Attachment Anxiety</span><span id="anx-val">0 / 100</span></div>
+          <div class="bar"><div id="anx-bar" style="width:0%"></div></div>
+          <div class="stat"><span>Attachment Avoidance</span><span id="avo-val">0 / 100</span></div>
+          <div class="bar"><div id="avo-bar" style="width:0%;background:#2e748b;"></div></div>
+          <div style="margin-top:18px;display:flex;gap:10px;flex-wrap:wrap;">
+            <a class="cta" href="https://selffacet.com/en/test/attachment-style" target="_blank" rel="noopener">Take Full 36-Item Test Free →</a>
+            <a class="cta secondary" href="https://github.com/LucaZ-git/open-psychometrics" target="_blank" rel="noopener">GitHub Engine (MIT)</a>
+          </div>
+        </div>
+        <div style="text-align:center;">
+          <svg id="quad-svg" viewBox="0 0 260 260" width="250" height="250" style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:16px;">
+            <line x1="130" y1="20" x2="130" y2="240" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+            <line x1="20" y1="130" x2="240" y2="130" stroke="#cbd5e1" stroke-dasharray="4 4"/>
+            <text x="130" y="14" text-anchor="middle" font-size="10" fill="#475569" font-weight="700">HIGH ANXIETY</text>
+            <text x="130" y="254" text-anchor="middle" font-size="10" fill="#475569" font-weight="700">LOW ANXIETY</text>
+            <text x="12" y="126" font-size="9" fill="#64748b">LOW AVOID</text>
+            <text x="195" y="126" font-size="9" fill="#64748b">HIGH AVOID</text>
+            <text x="34" y="46" font-size="10" fill="#247a55" font-weight="700">Anxious</text>
+            <text x="165" y="46" font-size="10" fill="#88619a" font-weight="700">Fearful-Avoid</text>
+            <text x="34" y="226" font-size="10" fill="#2e748b" font-weight="700">Secure</text>
+            <text x="165" y="226" font-size="10" fill="#b45309" font-weight="700">Dismissive</text>
+            <circle id="dot" cx="130" cy="130" r="9" fill="#247a55" stroke="#fff" stroke-width="3"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3 style="margin:0 0 6px;font-size:17px;">Explore All 13 Free Assessments on SelfFacet (31 Languages · Zero Email Wall)</h3>
+      <div class="links">
+        <a href="https://selffacet.com/en/test/attachment-style" target="_blank" rel="noopener">Attachment Style (ECR-R · 36 Q)</a>
+        <a href="https://selffacet.com/en/test/big-five" target="_blank" rel="noopener">Big Five OCEAN (60 Q)</a>
+        <a href="https://selffacet.com/en/test/adult-adhd-screener" target="_blank" rel="noopener">Adult ADHD Reflection (24 Q)</a>
+        <a href="https://selffacet.com/en/test/hsp-sensory" target="_blank" rel="noopener">HSP Sensory Sensitivity (32 Q)</a>
+        <a href="https://selffacet.com/en/test/burnout-energy" target="_blank" rel="noopener">Burnout &amp; Energy Audit (24 Q)</a>
+        <a href="https://selffacet.com/en/test/procrastination-root" target="_blank" rel="noopener">Procrastination Root Cause (24 Q)</a>
+        <a href="https://selffacet.com/en/test/people-pleasing" target="_blank" rel="noopener">People-Pleasing &amp; Boundaries (32 Q)</a>
+        <a href="https://selffacet.com/en/test/career-riasec" target="_blank" rel="noopener">Career RIASEC Holland (36 Q)</a>
+        <a href="https://selffacet.com/en/test/enneagram-wings" target="_blank" rel="noopener">Enneagram &amp; Wings (36 Q)</a>
+      </div>
+      <p class="note">Educational &amp; self-reflection tool only — not a medical or clinical diagnosis.</p>
+    </div>
+  </div>
+  <script>
+    const ITEMS = [
+      { id:0, dim:"anx", rev:false, text:"When someone close takes longer than usual to reply, I quickly worry they are losing interest or upset with me." },
+      { id:1, dim:"anx", rev:false, text:"I often need clear reassurance to feel confident that a partner or close friend truly values me." },
+      { id:2, dim:"anx", rev:false, text:"Subtle shifts in someone's texting tone can occupy my mind for hours." },
+      { id:3, dim:"anx", rev:true,  text:"Even when a relationship hits a brief quiet patch, I generally feel secure that we are okay." },
+      { id:4, dim:"avo", rev:false, text:"When a relationship starts getting emotionally intense, part of me wants to pull back and reclaim space." },
+      { id:5, dim:"avo", rev:false, text:"I prefer handling personal stress completely on my own rather than leaning on someone close." },
+      { id:6, dim:"avo", rev:false, text:"Opening up deeply about my vulnerabilities makes me feel uncomfortable or exposed afterward." },
+      { id:7, dim:"avo", rev:true,  text:"I feel comfortable depending on close partners and letting them depend on me." }
+    ];
+    const LABELS = ["1 Strongly Disagree","2","3 Neutral","4","5 Strongly Agree"];
+    const answers = {};
+    const qWrap = document.getElementById("questions");
+    ITEMS.forEach((it, idx) => {
+      const div = document.createElement("div");
+      div.className = "q";
+      div.innerHTML = `<div class="q-text">${idx+1}. ${it.text}</div><div class="scale">${LABELS.map((l,v)=>`<button type="button" data-q="${it.id}" data-v="${v+1}">${l}</button>`).join("")}</div>`;
+      qWrap.appendChild(div);
+    });
+    qWrap.addEventListener("click", (e) => {
+      const btn = e.target.closest("button[data-q]");
+      if (!btn) return;
+      const q = Number(btn.dataset.q), v = Number(btn.dataset.v);
+      answers[q] = v;
+      btn.parentElement.querySelectorAll("button").forEach(b => b.classList.toggle("active", b === btn));
+      document.getElementById("err").textContent = "";
+    });
+    document.getElementById("score-btn").addEventListener("click", () => {
+      if (Object.keys(answers).length < ITEMS.length) {
+        document.getElementById("err").textContent = "Please answer all 8 items first.";
+        return;
+      }
+      const calc = (dim) => {
+        const subset = ITEMS.filter(i => i.dim === dim);
+        const sum = subset.reduce((s, i) => s + (i.rev ? 6 - answers[i.id] : answers[i.id]), 0);
+        return Math.round(((sum - subset.length) / (subset.length * 4)) * 100);
+      };
+      const anx = calc("anx"), avo = calc("avo");
+      let title, quad, desc;
+      if (anx >= 50 && avo >= 50) {
+        quad = "Fearful-Avoidant (Disorganized)";
+        title = "Push-Pull Protector";
+        desc = "High anxiety and high avoidance fire together—craving real depth while bracing to pull back once vulnerability spikes.";
+      } else if (anx >= 50) {
+        quad = "Anxious-Preoccupied";
+        title = "High-Radar Connector";
+        desc = "Strongly attuned to emotional closeness and tone shifts; reassurance calms the alarm quickly while silence amplifies overthinking.";
+      } else if (avo >= 50) {
+        quad = "Dismissive-Avoidant";
+        title = "Self-Reliant Fortress";
+        desc = "High autonomy and calm under solo pressure; emotional urgency or heavy expectations often trigger a quiet need to step back.";
+      } else {
+        quad = "Secure-Grounded";
+        title = "Steady Anchor";
+        desc = "Comfortable with both closeness and healthy autonomy; able to communicate needs plainly without spiraling or shutting down.";
+      }
+      document.getElementById("quad-badge").textContent = quad;
+      document.getElementById("arch-title").textContent = title;
+      document.getElementById("arch-desc").textContent = desc;
+      document.getElementById("anx-val").textContent = `${anx} / 100`;
+      document.getElementById("avo-val").textContent = `${avo} / 100`;
+      document.getElementById("anx-bar").style.width = `${anx}%`;
+      document.getElementById("avo-bar").style.width = `${avo}%`;
+      const cx = 20 + (avo / 100) * 220;
+      const cy = 240 - (anx / 100) * 220;
+      const dot = document.getElementById("dot");
+      dot.setAttribute("cx", String(cx));
+      dot.setAttribute("cy", String(cy));
+      const rc = document.getElementById("result-card");
+      rc.style.display = "block";
+      rc.scrollIntoView({ behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>

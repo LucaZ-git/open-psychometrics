@@ -85,3 +85,16 @@ This library and the companion assessments at [selffacet.com](https://selffacet.
 - Website: https://selffacet.com
 - Open Source Contact: `opensource@selffacet.com`
 - License: [MIT](./LICENSE)
+
+
+## AI Agent & ChatGPT Skills (`SKILL.md`)
+
+Drop any of these ready-to-use non-clinical reflection skills into **ChatGPT Skills**, **Claude**, or **Antigravity**:
+
+- [`skills/selffacet-attachment-decoder/SKILL.md`](skills/selffacet-attachment-decoder/SKILL.md) — 5-turn ECR-R Attachment Style & Texting Decoder
+- [`skills/selffacet-adhd-burnout-checker/SKILL.md`](skills/selffacet-adhd-burnout-checker/SKILL.md) — ADHD Paralysis vs. Perfectionism Procrastination vs. Burnout triage
+- [`skills/selffacet-shadow-sins-quiz/SKILL.md`](skills/selffacet-shadow-sins-quiz/SKILL.md) — 5-round Seven Sins & Shadow Archetype Quiz
+
+## Interactive 2D ECR-R Sandbox
+
+Open [`demo-space/index.html`](demo-space/index.html) directly in any browser (or deploy as a zero-config Static Hugging Face Space) to test deterministic Likert scoring & 4-quadrant plotting live.
